@@ -39,31 +39,33 @@
   }
 
   <div class="toolbar">
-    <div class="filter-group">
-      <button
-        type="button"
-        class="filter-btn"
-        [class.active]="selectedFilter === 'all'"
-        (click)="setFilter('all')"
-      >
-        All ({{ allTasksCount }})
-      </button>
-      <button
-        type="button"
-        class="filter-btn"
-        [class.active]="selectedFilter === 'pending'"
-        (click)="setFilter('pending')"
-      >
-        Pending ({{ pendingCount }})
-      </button>
-      <button
-        type="button"
-        class="filter-btn"
-        [class.active]="selectedFilter === 'completed'"
-        (click)="setFilter('completed')"
-      >
-        Completed ({{ completedCount }})
-      </button>
+    <div class="dropdown-group">
+      <label class="control-label">
+        <span>Filter:</span>
+        <select
+          class="toolbar-select"
+          [(ngModel)]="selectedFilter"
+          (change)="onFilterChange()"
+        >
+          <option value="all">All Tasks ({{ allTasksCount }})</option>
+          <option value="pending">Pending ({{ pendingCount }})</option>
+          <option value="completed">Completed ({{ completedCount }})</option>
+        </select>
+      </label>
+
+      <label class="control-label">
+        <span>Sort:</span>
+        <select
+          class="toolbar-select"
+          [(ngModel)]="selectedSort"
+          (change)="onSortChange()"
+        >
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="title-asc">Title (A–Z)</option>
+          <option value="title-desc">Title (Z–A)</option>
+        </select>
+      </label>
     </div>
 
     <div class="search-box">
@@ -90,7 +92,7 @@
       <h3>No tasks found</h3>
       <p>
         @if (searchQuery || selectedFilter !== 'all') {
-          Try clearing your search or switching filters to see other tasks.
+          Try clearing your search or switching the status dropdown.
         } @else {
           You're all caught up! Add your first task above to get started.
         }

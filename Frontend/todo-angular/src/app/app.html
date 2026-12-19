@@ -1,15 +1,24 @@
 <div class="page-shell">
-  <header class="hero-card">
-    <img src="/images/hero-banner.jpg" alt="Productivity banner" class="hero-bg" />
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <span class="hero-pill">Full Stack • ASP.NET Core &amp; Angular</span>
-      <h1>My To-Do List</h1>
-      <p class="subtitle">
-        Stay organized, track progress, and finish what matters most every day.
-      </p>
+  <nav class="navbar">
+    <a routerLink="/" class="brand">
+      <span class="brand-dot"></span>
+      <span>My To-Do List</span>
+    </a>
+
+    <div class="nav-links">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        Home
+      </a>
+      <a routerLink="/tasks" routerLinkActive="active" class="nav-link">
+        My Tasks
+      </a>
     </div>
-  </header>
+  </nav>
 
   <main class="app-main">
     <router-outlet></router-outlet>

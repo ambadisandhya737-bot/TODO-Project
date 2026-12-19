@@ -1,0 +1,49 @@
+<section class="landing">
+  <div class="landing-hero">
+    <img src="/images/hero-banner.jpg" alt="Task workspace illustration" class="landing-bg" />
+    <div class="landing-overlay"></div>
+
+    <div class="landing-content">
+      <span class="landing-pill">Full Stack • ASP.NET Core &amp; Angular</span>
+      <h1>Manage Your Daily Tasks Simply &amp; Clearly</h1>
+      <p class="landing-desc">
+        Create tasks, update progress, filter by status, sort your list, and stay on top of every
+        goal — all powered by a real SQL Server backend.
+      </p>
+
+      <div class="landing-actions">
+        <a routerLink="/tasks" class="btn btn-primary btn-lg">Open My To-Do List →</a>
+        <a routerLink="/tasks" [queryParams]="{ status: 'pending' }" class="btn btn-ghost btn-lg">
+          View Pending Tasks
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">✅</div>
+      <h3>Create &amp; Complete</h3>
+      <p>Add tasks with titles and descriptions, edit anytime, and check them off as you finish.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎛️</div>
+      <h3>Smart Dropdowns</h3>
+      <p>Use clean status and sort dropdowns to view Pending, Completed, or A–Z task lists fast.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Live Progress</h3>
+      <p>Track total, pending, and completed counts with a real-time completion progress bar.</p>
+    </div>
+  </div>
+
+  <div class="tech-strip">
+    <span>ASP.NET Core 9 Web API</span>
+    <span>Entity Framework Core</span>
+    <span>Microsoft SQL Server</span>
+    <span>Angular &amp; TypeScript</span>
+  </div>
+</section>

@@ -1,5 +1,5 @@
 .todo-container {
-  max-width: 860px;
+  max-width: 920px;
   margin: 0 auto;
 }
 
@@ -97,42 +97,54 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
-}
-
-.filter-group {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  padding: 8px 15px;
-  border: 1px solid #cbd5e1;
   background: #ffffff;
-  color: #334155;
-  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.dropdown-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.control-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.toolbar-select {
+  font-family: inherit;
   font-size: 0.88rem;
   font-weight: 600;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 12px;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
-.filter-btn:hover {
-  background: #f1f5f9;
-}
-
-.filter-btn.active {
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+.toolbar-select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
 }
 
 .search-box {
   position: relative;
   flex: 1;
-  min-width: 230px;
-  max-width: 310px;
+  min-width: 220px;
+  max-width: 290px;
 }
 
 .search-icon {
@@ -148,16 +160,17 @@
 .search-box input {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 32px 9px 34px;
+  padding: 8px 32px 8px 34px;
   border: 1px solid #cbd5e1;
-  border-radius: 999px;
+  border-radius: 10px;
   font-size: 0.9rem;
-  background: #ffffff;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .search-box input:focus {
   outline: none;
+  background: #ffffff;
   border-color: #4f46e5;
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
 }
@@ -220,5 +233,9 @@
 @media (max-width: 600px) {
   .stats-row {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search-box {
+    max-width: 100%;
   }
 }

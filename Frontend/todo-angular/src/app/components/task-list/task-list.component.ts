@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { SaveTodoTask, TodoTask } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
 import { TaskFormComponent } from '../task-form/task-form.component';
@@ -15,6 +16,7 @@ import { TaskItemComponent } from '../task-item/task-item.component';
 })
 export class TaskListComponent implements OnInit {
   private readonly taskService = inject(TaskService);
+  private readonly route = inject(ActivatedRoute);
 
   tasks: TodoTask[] = [];
   allTasksCount = 0;
@@ -27,6 +29,7 @@ export class TaskListComponent implements OnInit {
   }
 
   selectedFilter: 'all' | 'pending' | 'completed' = 'all';
+  selectedSort: 'newest' | 'oldest' | 'title-asc' | 'title-desc' = 'newest';
   searchQuery = '';
   editingTask: TodoTask | null = null;
 
@@ -35,6 +38,11 @@ export class TaskListComponent implements OnInit {
   successMessage = '';
 
   ngOnInit(): void {
+    const statusParam = this.route.snapshot.queryParamMap.get('status');
+    if (statusParam === 'pending' || statusParam === 'completed' || statusParam === 'all') {
+      this.selectedFilter = statusParam;
+    }
+
     this.loadTasks();
     this.refreshCounts();
   }
@@ -45,7 +53,7 @@ export class TaskListComponent implements OnInit {
 
     this.taskService.getTasks(this.searchQuery, this.selectedFilter).subscribe({
       next: (data) => {
-        this.tasks = data;
+        this.tasks = this.sortTasks(data);
         this.isLoading = false;
       },
       error: () => {
@@ -54,6 +62,28 @@ export class TaskListComponent implements OnInit {
         this.isLoading = false;
       },
     });
+  }
+
+  onSortChange(): void {
+    this.tasks = this.sortTasks([...this.tasks]);
+  }
+
+  private sortTasks(list: TodoTask[]): TodoTask[] {
+    switch (this.selectedSort) {
+      case 'oldest':
+        return list.sort(
+          (a, b) => new Date(a.createdDate).getTime() - new Date(b.createdDate).getTime()
+        );
+      case 'title-asc':
+        return list.sort((a, b) => a.title.localeCompare(b.title));
+      case 'title-desc':
+        return list.sort((a, b) => b.title.localeCompare(a.title));
+      case 'newest':
+      default:
+        return list.sort(
+          (a, b) => new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime()
+        );
+    }
   }
 
   refreshCounts(): void {
@@ -142,8 +172,7 @@ export class TaskListComponent implements OnInit {
     });
   }
 
-  setFilter(filter: 'all' | 'pending' | 'completed'): void {
-    this.selectedFilter = filter;
+  onFilterChange(): void {
     this.loadTasks();
   }
 

@@ -17,7 +17,7 @@ export class TaskFormComponent implements OnChanges {
 
   title = '';
   description = '';
-  isCompleted = false;
+  status: 'pending' | 'completed' = 'pending';
   errorMessage = '';
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -25,7 +25,7 @@ export class TaskFormComponent implements OnChanges {
       if (this.editingTask) {
         this.title = this.editingTask.title;
         this.description = this.editingTask.description ?? '';
-        this.isCompleted = this.editingTask.isCompleted;
+        this.status = this.editingTask.isCompleted ? 'completed' : 'pending';
       } else {
         this.resetForm();
       }
@@ -59,7 +59,7 @@ export class TaskFormComponent implements OnChanges {
       data: {
         title: trimmedTitle,
         description: trimmedDescription || null,
-        isCompleted: this.editingTask ? this.isCompleted : false,
+        isCompleted: this.status === 'completed',
       },
     });
 
@@ -76,7 +76,7 @@ export class TaskFormComponent implements OnChanges {
   private resetForm(): void {
     this.title = '';
     this.description = '';
-    this.isCompleted = false;
+    this.status = 'pending';
     this.errorMessage = '';
   }
 }

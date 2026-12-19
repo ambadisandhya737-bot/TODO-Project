@@ -1,4 +1,29 @@
 <section class="todo-container">
+  <!-- Progress Summary Card -->
+  <div class="stats-card">
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-value">{{ allTasksCount }}</span>
+        <span class="stat-label">Total Tasks</span>
+      </div>
+      <div class="stat-item stat-pending">
+        <span class="stat-value">{{ pendingCount }}</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-item stat-done">
+        <span class="stat-value">{{ completedCount }}</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-item stat-percent">
+        <span class="stat-value">{{ completionPercent }}%</span>
+        <span class="stat-label">Progress</span>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="completionPercent"></div>
+    </div>
+  </div>
+
   <app-task-form
     [editingTask]="editingTask"
     (saveTask)="onSaveTask($event)"
@@ -42,6 +67,7 @@
     </div>
 
     <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
       <input
         type="text"
         placeholder="Search tasks by title..."
@@ -59,13 +85,16 @@
   @if (isLoading) {
     <div class="state-box">Loading tasks...</div>
   } @else if (tasks.length === 0) {
-    <div class="state-box">
-      No tasks found.
-      @if (searchQuery || selectedFilter !== 'all') {
-        Try clearing your search or switching filters.
-      } @else {
-        Add your first task above!
-      }
+    <div class="state-box empty-state">
+      <img src="/images/empty-tasks.jpg" alt="No tasks found" class="empty-img" />
+      <h3>No tasks found</h3>
+      <p>
+        @if (searchQuery || selectedFilter !== 'all') {
+          Try clearing your search or switching filters to see other tasks.
+        } @else {
+          You're all caught up! Add your first task above to get started.
+        }
+      </p>
     </div>
   } @else {
     <div class="task-list">

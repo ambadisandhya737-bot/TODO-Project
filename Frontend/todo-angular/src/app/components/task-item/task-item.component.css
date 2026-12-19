@@ -5,19 +5,20 @@
   gap: 16px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-left: 4px solid #2563eb;
-  border-radius: 10px;
-  padding: 16px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-  transition: transform 0.15s, box-shadow 0.15s;
+  border-left: 5px solid #4f46e5;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .task-card:hover {
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
 .task-card.completed {
-  border-left-color: #16a34a;
+  border-left-color: #10b981;
   background: #f8fafc;
 }
 
@@ -29,11 +30,11 @@
 }
 
 .task-checkbox {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   margin-top: 3px;
   cursor: pointer;
-  accent-color: #16a34a;
+  accent-color: #10b981;
 }
 
 .task-content {
@@ -42,7 +43,8 @@
 
 .task-title {
   margin: 0 0 6px;
-  font-size: 1rem;
+  font-size: 1.02rem;
+  font-weight: 700;
   color: #0f172a;
 }
 
@@ -55,7 +57,7 @@
   margin: 0 0 10px;
   font-size: 0.92rem;
   color: #475569;
-  line-height: 1.45;
+  line-height: 1.5;
   white-space: pre-wrap;
 }
 
@@ -70,11 +72,11 @@
 
 .badge {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
-  font-weight: 600;
-  background: #dbeafe;
-  color: #1d4ed8;
+  font-weight: 700;
+  background: #e0e7ff;
+  color: #3730a3;
 }
 
 .badge.badge-done {
@@ -92,6 +94,7 @@
   background: #eff6ff;
   color: #1d4ed8;
   border: 1px solid #bfdbfe;
+  padding: 7px 14px;
 }
 
 .btn-edit:hover {
@@ -102,6 +105,7 @@
   background: #fef2f2;
   color: #b91c1c;
   border: 1px solid #fecaca;
+  padding: 7px 14px;
 }
 
 .btn-delete:hover {

@@ -21,6 +21,11 @@ export class TaskListComponent implements OnInit {
   pendingCount = 0;
   completedCount = 0;
 
+  get completionPercent(): number {
+    if (this.allTasksCount === 0) return 0;
+    return Math.round((this.completedCount / this.allTasksCount) * 100);
+  }
+
   selectedFilter: 'all' | 'pending' | 'completed' = 'all';
   searchQuery = '';
   editingTask: TodoTask | null = null;

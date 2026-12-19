@@ -1,0 +1,46 @@
+<form class="task-form" (ngSubmit)="onSubmit()" novalidate>
+  <h2 class="form-title">{{ editingTask ? 'Edit Task' : 'Add a New Task' }}</h2>
+
+  <div class="field">
+    <label for="taskTitle">Task Title <span class="required">*</span></label>
+    <input
+      id="taskTitle"
+      name="title"
+      type="text"
+      maxlength="100"
+      placeholder="e.g., Practice ASP.NET Core Web API"
+      [(ngModel)]="title"
+      required
+    />
+    <small class="counter">{{ title.length }}/100</small>
+  </div>
+
+  <div class="field">
+    <label for="taskDescription">Description</label>
+    <textarea
+      id="taskDescription"
+      name="description"
+      rows="3"
+      maxlength="500"
+      placeholder="Optional details about this task..."
+      [(ngModel)]="description"
+    ></textarea>
+    <small class="counter">{{ description.length }}/500</small>
+  </div>
+
+  @if (errorMessage) {
+    <div class="form-error">{{ errorMessage }}</div>
+  }
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">
+      {{ editingTask ? 'Update Task' : 'Add Task' }}
+    </button>
+
+    @if (editingTask) {
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        Cancel
+      </button>
+    }
+  </div>
+</form>

@@ -1,0 +1,29 @@
+<div class="task-card" [class.completed]="task.isCompleted">
+  <div class="task-main">
+    <input
+      type="checkbox"
+      class="task-checkbox"
+      [checked]="task.isCompleted"
+      (change)="onToggle()"
+      [attr.aria-label]="'Mark ' + task.title + ' as completed'"
+    />
+
+    <div class="task-content">
+      <h3 class="task-title">{{ task.title }}</h3>
+      @if (task.description) {
+        <p class="task-description">{{ task.description }}</p>
+      }
+      <div class="task-meta">
+        <span class="badge" [class.badge-done]="task.isCompleted">
+          {{ task.isCompleted ? 'Completed' : 'Pending' }}
+        </span>
+        <span class="date">Created: {{ task.createdDate | date: 'medium' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-actions">
+    <button type="button" class="btn btn-edit" (click)="onEdit()">Edit</button>
+    <button type="button" class="btn btn-delete" (click)="onDelete()">Delete</button>
+  </div>
+</div>

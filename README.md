@@ -70,7 +70,7 @@ git init
 git add .
 git commit -m "Initial commit: Full Stack Todo Management System"
 git branch -M main
-git remote add origin https://github.com/ambadisandhya737-bot/TodoManagementSystem.git
+git remote add origin https://github.com/ambadisandhya737-bot/TODO-Project.git
 git push -u origin main
 ```
 
